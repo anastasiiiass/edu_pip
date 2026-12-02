@@ -84,3 +84,4 @@ def validate_enrollment_row(row: dict) -> list[str]:
         if msg:
             reasons.append(msg)
     return reasons
+    
