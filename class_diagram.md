@@ -1,37 +1,47 @@
-from typing import List, Tuple, Dict, Any
-```python
-class Зачисление:
-    def __init__(self, enrollment_id: str, student_email: str, course_code: str, duration_hours: int):
-        self.enrollment_id = enrollment_id
-        self.student_email = student_email
-        self.course_code = course_code
-        self.duration_hours = duration_hours
-        self._status = "pending"  # начальный статус
-        self._история: List[Tuple[str, str]] = []  # список кортежей (например: (дата, действие))
+# Диаграмма класса Enrollment
 
-    @property
-    def статус(self) -> str:
-        """Возвращает текущий статус зачисления."""
-        return self._status
+## Класс
 
-    @статус.setter
-    def статус(self, новый_статус: str):
-        """Позволяет изменить статус и автоматически записывает это в историю."""
-        # Записываем в историю изменение статуса
-        self._история.append((self._status, новый_статус))
-        self._status = новый_статус
+```mermaid
+classDiagram
+    class Enrollment {
+        -str _enrollment_id
+        -str _status
+        -list _history
+        +str student_email
+        +str course_code
+        +enrollment_id : str  «только чтение»
+        +status : str  «property с проверкой переходов»
+        +history() list  «копия журнала»
+    }
+```
 
-    def история(self) -> List[Tuple[str, str]]:
-        """Возвращает копию истории, чтобы защитить внутренние данные от случайного изменения."""
-        return self._история.copy()
+Приватные поля (`_status`, `_history`) снаружи не меняются: статус меняется через setter, журнал отдаётся копией.
 
-    def to_dict(self) -> Dict[str, Any]:
-        """Сериализует объект в словарь для сохранения в JSON или БД."""
-        return {
-            "enrollment_id": self.enrollment_id,
-            "student_email": self.student_email,
-            "course_code": self.course_code,
-            "duration_hours": self.duration_hours,
-            "status": self._status,
-            "history": self._история
-        }
+## Допустимые переходы статуса
+
+```mermaid
+stateDiagram-v2
+    [*] --> new
+    new --> on_review
+    new --> cancelled
+    on_review --> enrolled
+    on_review --> cancelled
+    enrolled --> completed
+    enrolled --> cancelled
+    completed --> [*]
+    cancelled --> [*]
+```
+
+| Из статуса | Разрешено перейти в |
+|---|---|
+| `new` | `on_review`, `cancelled` |
+| `on_review` | `enrolled`, `cancelled` |
+| `enrolled` | `completed`, `cancelled` |
+| `completed`, `cancelled` | никуда (конечные) |
+
+Допущение: правила переходов в задании не заданы, они описаны словарём `ALLOWED_TRANSITIONS` в `enrollment.py`.
+
+## Запись журнала
+
+Каждое успешное изменение статуса добавляет словарь: `at` (время), `old` (было), `new` (стало). Неудачная попытка (запрещённый переход, неизвестный статус) в журнал не попадает.
