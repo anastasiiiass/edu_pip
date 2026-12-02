@@ -1,0 +1,10 @@
+[protocol] batch_load
+before=0
+inserting 2 rows...
+error: FOREIGN KEY constraint failed
+rollback: OK
+after=0
+check: before == after -> True
+[protocol] :memory: duplicate PK
+rollback: OK
+count in :memory: = 0

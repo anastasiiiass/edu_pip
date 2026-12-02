@@ -1,0 +1,25 @@
+{
+  "by_status": {
+    "cancelled": 1,
+    "completed": 2,
+    "enrolled": 5,
+    "new": 2,
+    "on_review": 3,
+    "paused": 1
+  },
+  "top_courses": [
+    {
+      "course": "PY-100",
+      "count": 7
+    },
+    {
+      "course": "DA-200",
+      "count": 3
+    },
+    {
+      "course": "WD-300",
+      "count": 2
+    }
+  ],
+  "avg_duration_hours": 35.57
+}

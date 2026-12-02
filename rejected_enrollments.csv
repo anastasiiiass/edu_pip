@@ -1,0 +1,8 @@
+enrollment_id,student_email,course_code,status,created_date,duration_hours,format,reason
+EDU-202609-004,smirnova@example,QA-150,new,2026-09-16,24,online,enrollment_id: ожидается EDU-YYYYMM-NNNN; email: некорректный адрес 'smirnova@example'
+EDU-202610-0008,,QA-150,new,2026-10-04,24,online,email: пустое значение
+EDU-202610-0013,titova@example.com,PY-100,enrolled,2026-10-08,-5,online,duration_hours: должно быть > 0
+edu-202610-0015,morozova@example.com,PY-100,new,2026-10-10,36,online,enrollment_id: ожидается EDU-YYYYMM-NNNN
+EDU-2026AA-0016,voronov@example.com,WD-300,new,2026-10-11,60,offline,enrollment_id: ожидается EDU-YYYYMM-NNNN
+EDU-202610-0017,pavlova@example,com,DA-200,on_review,2026-10-12,48,"email: некорректный адрес 'pavlova@example'; course_code: некорректный код 'com'; status: неизвестный статус 'DA-200'; created_date: ожидается YYYY-MM-DD, получено 'on_review'; duration_hours: не целое число '2026-10-12'; format: неизвестный формат '48'"
+EDU-202610-0006,smirnova@example.com,PY-100,enrolled,2026-10-02,36,online,duplicate: повторный enrollment_id

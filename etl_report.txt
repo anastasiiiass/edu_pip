@@ -1,0 +1,11 @@
+Всего строк: 19
+Валидных: 12
+Отклонено: 7
+Вставлено (INSERT OR IGNORE): 0
+Причины отказов:
+  - enrollment_id: ожидается EDU-YYYYMM-NNNN: 3
+  - email: пустое значение: 1
+  - duration_hours: должно быть > 0: 1
+  - email: некорректный адрес 'pavlova@example': 1
+  - duplicate: повторный enrollment_id: 1
+Идемпотентность: повторный запуск не создаёт дублей (INSERT OR IGNORE).

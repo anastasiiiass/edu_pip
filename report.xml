@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<report><statuses><status name="cancelled" count="1" /><status name="completed" count="2" /><status name="enrolled" count="5" /><status name="new" count="2" /><status name="on_review" count="3" /><status name="paused" count="1" /></statuses><top_courses><course code="PY-100" count="7" /><course code="DA-200" count="3" /><course code="WD-300" count="2" /></top_courses><avg_duration_hours>35.57</avg_duration_hours></report>
